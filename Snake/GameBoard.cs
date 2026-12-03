@@ -10,9 +10,12 @@ public static class GameBoard
 
     public static int Height { get; }
 
+    public static int Counter {  get; }
+
 
      static GameBoard()
     {
+        Counter = 0;
         Width = 75;
         Height = 30;
 
@@ -27,7 +30,7 @@ public static class GameBoard
     {   
         Console.Clear();
         Console.CursorVisible = false;
-        Console.Write(new string('█', Width));
+        Console.Write(new string('*', Width));
         for (int i = 1; i < Height - 1; i++)
         {
             Console.SetCursorPosition(0, i);
