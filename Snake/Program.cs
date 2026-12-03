@@ -6,7 +6,7 @@
         {
           GameBoard.PrintBoard();
             var snake = new Snake();
-            snake.Show();
+            snake.ShowSnake();
         
 
             Console.ReadKey();
