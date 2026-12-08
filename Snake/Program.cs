@@ -6,10 +6,12 @@
         {
             GameBoard.PrintBoard();
             var snake = new Snake();
+            var fruit = new Fruit();
             snake.InitializeSnake();
 
             while (snake.IsAlive)
             {
+                fruit.SpawnFruit(snake);
                 if (Console.KeyAvailable)
                 {
                     ConsoleKey key = Console.ReadKey(true).Key;
@@ -50,15 +52,15 @@
                    
                 }
 
-                snake.Move(false);
-                if (snake.IsAlive == false) break;
+                 snake.Move(false);
+                    if (snake.IsAlive == false) break;
 
-                snake.UpdateSnakeVisuals(false);
-                Thread.Sleep(100);
-
-
+                    snake.UpdateSnakeVisuals(false);
+                    Thread.Sleep(100);
 
 
+
+               
 
             }
         }
