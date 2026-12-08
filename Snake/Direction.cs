@@ -6,12 +6,12 @@ namespace Snake
 {
     public enum Direction
     {
-        up,
-        down,
+        Up,
+        Down,
 
-        right,
+        Right,
 
-        left
+        Left
 
     }
 }

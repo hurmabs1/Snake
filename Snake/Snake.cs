@@ -14,10 +14,10 @@ namespace Snake
         public Snake()
         {
             Body = new List<(int X, int Y)>(3) { (GameBoard.Width / 2, GameBoard.Height / 2), (GameBoard.Width / 2 - 1, GameBoard.Height / 2), (GameBoard.Width / 2 - 2, GameBoard.Height / 2) };
-            CurrentDirection = Direction.right;
+            CurrentDirection = Direction.Right;
             IsAlive = true;
         }
-        public void ShowSnake()
+        public void InitializeSnake()
         {
             for (int i = 0; i < Body.Count; i++)
             {
@@ -29,48 +29,49 @@ namespace Snake
             }
         }
 
-        public void Move()
+        public void Move(bool ateFood)
         {
             var newHead = Body[0];
             switch (CurrentDirection)
             {
-                case Direction.left:
+                case Direction.Left:
                     
                         newHead = (X: Body[0].X - 1, Y: Body[0].Y);
                         break;
                     
 
 
-                case Direction.right:
+                case Direction.Right:
                     
                         newHead = (X: Body[0].X + 1, Y: Body[0].Y);
                         break;
                     
 
-                case Direction.up:
+                case Direction.Up:
                     
                         newHead = (X: Body[0].X, Y: Body[0].Y - 1);
                         break;
                     
 
-                case Direction.down:
+                case Direction.Down:
                     
                         newHead = (X: Body[0].X, Y: Body[0].Y + 1);
                         break;
                     
             }
 
-            for (int i = 0; i < Body.Count; ++i)
-            {
-                if ((Body[i].X < 1 || Body[i].X > GameBoard.Width - 1) || (Body[i].Y < 1 || Body[i].Y > GameBoard.Height - 1))
+           
+                if ((newHead.X < 1 || newHead.X > GameBoard.Width - 2) || (newHead.Y < 1 || newHead.Y > GameBoard.Height - 2))
                 {
                     IsAlive = false;
                     return;
                 }
-            }
+            
 
             for (int i = 0; i < Body.Count; ++i)
             {
+                if (i == Body.Count - 1 && ateFood == false) continue;
+                
                 if (Body[i].X == newHead.X && Body[i].Y == newHead.Y)
                 {
                     IsAlive = false;
@@ -79,6 +80,18 @@ namespace Snake
             }
 
             Body.Insert(0, newHead);
+           
+        }
+
+        public void UpdateSnakeVisuals(bool ateFood)
+        {
+            GameBoard.DrawAt(Body[0].X, Body[0].Y, '*');
+            GameBoard.DrawAt(Body[1].X, Body[1].Y, '0');
+            if (!ateFood)
+            {
+                GameBoard.ClearAt(Body[Body.Count - 1].X, Body[Body.Count - 1].Y);
+                Body.RemoveAt(Body.Count - 1);
+            }
         }
     }
 }
