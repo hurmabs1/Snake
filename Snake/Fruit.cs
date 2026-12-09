@@ -17,8 +17,8 @@ namespace Snake
         public Fruit()
         {
             skin = '@';
-            X = Random.Shared.Next(1, 74);
-            Y = Random.Shared.Next(1, 29);
+            X = Random.Shared.Next(1, GameBoard.Width - 1);
+            Y = Random.Shared.Next(1, GameBoard.Height - 1);
 
         }
 
@@ -29,8 +29,8 @@ namespace Snake
 
             {
 
-                X = Random.Shared.Next(1, 74);
-                Y = Random.Shared.Next(1, 29);
+                X = Random.Shared.Next(1, GameBoard.Width - 1);
+                Y = Random.Shared.Next(1, GameBoard.Height - 1);
 
                 if (!snake.Body.Contains((X,Y)))
                 {
