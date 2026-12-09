@@ -17,8 +17,8 @@ namespace Snake
         public Fruit()
         {
             skin = '@';
-            X = 0;
-            Y = 0;
+            X = Random.Shared.Next(1, 74);
+            Y = Random.Shared.Next(1, 29);
 
         }
 
@@ -39,6 +39,15 @@ namespace Snake
                 }
             }
 
+        }
+        public bool IsAte(Snake snake)
+        {
+            if (snake.Body.Contains((X, Y)))
+            {   
+                GameBoard.ClearAt(X, Y);
+                return true;
+            }
+            return false;
         }
     }
 

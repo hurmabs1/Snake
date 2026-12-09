@@ -10,14 +10,13 @@ public static class GameBoard
 
     public static int Height { get; }
 
-    public static int Counter {  get; }
+    public static int Counter = 0;
 
    
 
 
      static GameBoard()
     {
-        Counter = 0;
         Width = 75;
         Height = 30;
 

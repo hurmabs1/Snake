@@ -7,11 +7,16 @@
             GameBoard.PrintBoard();
             var snake = new Snake();
             var fruit = new Fruit();
+            fruit.SpawnFruit(snake);
             snake.InitializeSnake();
 
             while (snake.IsAlive)
             {
-                fruit.SpawnFruit(snake);
+                if (fruit.IsAte(snake))
+                {
+                    fruit.SpawnFruit(snake);
+                    GameBoard.Counter += 10;
+                }
                 if (Console.KeyAvailable)
                 {
                     ConsoleKey key = Console.ReadKey(true).Key;
@@ -52,10 +57,10 @@
                    
                 }
 
-                 snake.Move(false);
+                 snake.Move(fruit.IsAte(snake));
                     if (snake.IsAlive == false) break;
 
-                    snake.UpdateSnakeVisuals(false);
+                    snake.UpdateSnakeVisuals(fruit.IsAte(snake));
                     Thread.Sleep(100);
 
 
@@ -63,6 +68,10 @@
                
 
             }
+            Console.SetCursorPosition(35,15);
+            Console.WriteLine($"Counter: {GameBoard.Counter}");
+
+            Console.ReadKey(true);
         }
     }
 }
