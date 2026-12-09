@@ -23,7 +23,7 @@ namespace Snake
             {
                 if (Body[i].X == GameBoard.Width / 2 && Body[i].Y == GameBoard.Height / 2)
                 {
-                    GameBoard.DrawAt(Body[i].X, Body[i].Y, '█');
+                    GameBoard.DrawAt(Body[i].X, Body[i].Y, '+');
                 }
                 else GameBoard.DrawAt(Body[i].X, Body[i].Y, '*');
             }
@@ -85,7 +85,7 @@ namespace Snake
 
         public void UpdateSnakeVisuals(bool ateFood)
         {
-            GameBoard.DrawAt(Body[0].X, Body[0].Y, '█');
+            GameBoard.DrawAt(Body[0].X, Body[0].Y, '+');
             GameBoard.DrawAt(Body[1].X, Body[1].Y, '*');
             if (!ateFood)
             {

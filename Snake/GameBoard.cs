@@ -17,8 +17,8 @@ public static class GameBoard
 
      static GameBoard()
     {
-        Width = 75;
-        Height = 30;
+        Width = 50;
+        Height = 25;
 
         if (OperatingSystem.IsWindows())
         {

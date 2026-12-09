@@ -51,6 +51,35 @@
                             }
                             break;
 
+                        case ConsoleKey.UpArrow:
+                            if (snake.CurrentDirection != Direction.Down)
+                            {
+                                snake.CurrentDirection = Direction.Up;
+
+                            }
+                            break;
+                        case ConsoleKey.DownArrow:
+                            if (snake.CurrentDirection != Direction.Up)
+                            {
+                                snake.CurrentDirection = Direction.Down;
+
+                            }
+                            break;
+                        case ConsoleKey.LeftArrow:
+                            if (snake.CurrentDirection != Direction.Right)
+                            {
+                                snake.CurrentDirection = Direction.Left;
+
+                            }
+                            break;
+                        case ConsoleKey.RightArrow:
+                            if (snake.CurrentDirection != Direction.Left)
+                            {
+                                snake.CurrentDirection = Direction.Right;
+
+                            }
+                            break;
+
 
                     }
 
@@ -68,7 +97,7 @@
                
 
             }
-            Console.SetCursorPosition(35,15);
+            Console.SetCursorPosition(GameBoard.Width/2,GameBoard.Height/2);
             Console.WriteLine($"Counter: {GameBoard.Counter}");
 
             Console.ReadKey(true);
